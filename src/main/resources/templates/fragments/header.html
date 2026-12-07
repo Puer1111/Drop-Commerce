@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="site-header" th:fragment="siteHeader">
+    <div class="header-main layout-container">
+        <a class="brand" href="/" aria-label="DROP 홈">DROP<span>.</span></a>
+        <nav class="header-actions" aria-label="회원 메뉴">
+            <a class="button button-outline" href="/signup">회원가입</a>
+        </nav>
+    </div>
+    <nav class="header-tabs layout-container" aria-label="주요 탭" hidden>
+        <div class="header-tabs-list"></div>
+    </nav>
+</header>
+</body>
+</html>

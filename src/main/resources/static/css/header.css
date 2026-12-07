@@ -1,0 +1,53 @@
+.site-header {
+    background: #fff;
+    border-bottom: 1px solid #e8ece8;
+}
+
+.header-main {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.brand span {
+    color: #4d8b69;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-tabs {
+    min-height: 44px;
+    border-top: 1px solid #edf0ed;
+}
+
+.header-tabs[hidden] {
+    display: none;
+}
+
+.header-tabs-list {
+    min-height: inherit;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+@media (max-width: 520px) {
+    .header-main {
+        min-height: 64px;
+    }
+
+    .layout-container {
+        width: calc(100% - 40px);
+    }
+}

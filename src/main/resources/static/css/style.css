@@ -1,0 +1,271 @@
+.landing {
+    min-height: calc(100vh - 77px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.eyebrow {
+    margin: 0 0 14px;
+    color: #4d8b69;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.landing h1 {
+    margin: 0;
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.15;
+    letter-spacing: -3px;
+}
+
+.landing-description,
+.form-description {
+    color: #69746e;
+    line-height: 1.6;
+}
+
+.landing-description {
+    margin: 22px 0 32px;
+    font-size: 17px;
+}
+
+.button {
+    min-height: 44px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.button-primary {
+    color: #fff;
+    background: #286344;
+}
+
+.button-primary:hover {
+    background: #1e5036;
+}
+
+.button-outline,
+.button-secondary {
+    color: #286344;
+    background: #fff;
+    border-color: #b8c9bd;
+}
+
+.button-outline:hover,
+.button-secondary:hover {
+    background: #f0f6f1;
+}
+
+.signup-page {
+    width: min(100% - 32px, 520px);
+    margin: 56px auto;
+}
+
+.signup-card {
+    padding: 38px;
+    background: #fff;
+    border: 1px solid #e5eae6;
+    border-radius: 16px;
+    box-shadow: 0 16px 48px rgb(26 48 34 / 7%);
+}
+
+.signup-card h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+.form-description {
+    margin: 10px 0 28px;
+    font-size: 14px;
+}
+
+.form-field {
+    margin-bottom: 19px;
+}
+
+.form-field label,
+.address-fields legend {
+    display: block;
+    margin-bottom: 8px;
+    color: #27332c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-field input {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    color: #17211d;
+    background: #fff;
+    border: 1px solid #d8e0da;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.password-input-wrap {
+    position: relative;
+}
+
+.password-input-wrap input {
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    display: grid;
+    place-items: center;
+    color: #69746e;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+    color: #286344;
+    background: #f0f6f1;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.password-toggle .eye-closed {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .eye-open {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .eye-closed {
+    display: block;
+}
+
+.form-field input::placeholder {
+    color: #a1aaa4;
+}
+
+.form-field input:focus {
+    outline: 3px solid rgb(77 139 105 / 15%);
+    border-color: #4d8b69;
+}
+
+.form-field input[readonly] {
+    background: #f7f9f7;
+}
+
+.field-help {
+    margin: 7px 0 0;
+    color: #7a857e;
+    font-size: 12px;
+}
+
+.field-feedback {
+    display: none;
+    margin: 7px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.field-feedback.is-visible {
+    display: block;
+}
+
+.field-feedback.is-success {
+    color: #21834b;
+}
+
+.field-feedback.is-error {
+    color: #c23e35;
+}
+
+.address-fields {
+    margin: 5px 0 22px;
+    padding: 18px 0 0;
+    border: 0;
+    border-top: 1px solid #edf0ed;
+}
+
+.input-with-button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+}
+
+.button-full {
+    width: 100%;
+    min-height: 49px;
+}
+
+.form-notice {
+    min-height: 20px;
+    margin: 12px 0 0;
+    color: #a04a3f;
+    font-size: 13px;
+    text-align: center;
+}
+
+.verification-result {
+    display: none;
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.verification-result.is-visible {
+    display: block;
+}
+
+.verification-result.is-success {
+    color: #21834b;
+}
+
+.verification-result.is-error {
+    color: #c23e35;
+}
+
+.verification-result.is-pending {
+    color: #69746e;
+}
+
+@media (max-width: 520px) {
+    .signup-page {
+        margin: 24px auto;
+    }
+
+    .signup-card {
+        padding: 26px 20px;
+    }
+
+    .landing {
+        min-height: calc(100vh - 65px);
+    }
+}
