@@ -15,4 +15,9 @@ public class PageController {
     public String signup() {
         return "signup";
     }
+
+    @GetMapping({"/login", "/login.html"})
+    public String login() {
+        return "login";
+    }
 }

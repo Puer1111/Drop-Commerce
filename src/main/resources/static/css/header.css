@@ -1,4 +1,9 @@
 .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
     background: #fff;
     border-bottom: 1px solid #e8ece8;
 }
@@ -43,6 +48,10 @@
 }
 
 @media (max-width: 520px) {
+    :root {
+        --site-header-height: 65px;
+    }
+
     .header-main {
         min-height: 64px;
     }
@@ -50,4 +59,7 @@
     .layout-container {
         width: calc(100% - 40px);
     }
+}
+.header-actions [hidden] {
+    display: none;
 }

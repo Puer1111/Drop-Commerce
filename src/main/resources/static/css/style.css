@@ -87,9 +87,77 @@
     letter-spacing: -1px;
 }
 
+.member-detail-page {
+    max-width: 620px;
+}
+
+.member-detail-fields[hidden] {
+    display: none;
+}
+
+.member-detail-actions {
+    margin-top: 20px;
+}
+
+.member-detail-actions > .button {
+    min-width: 100px;
+}
+
+.member-detail-fields input[readonly] {
+    color: #59645d;
+    background: #f7f9f7;
+}
+
 .form-description {
     margin: 10px 0 28px;
     font-size: 14px;
+}
+
+.signup-link {
+    color: #286344;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: #b8c9bd;
+    text-underline-offset: 3px;
+}
+
+.signup-link:hover {
+    text-decoration-color: #286344;
+}
+
+.social-login-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0 16px;
+    color: #89938d;
+    font-size: 12px;
+}
+
+.social-login-divider::before,
+.social-login-divider::after {
+    height: 1px;
+    flex: 1;
+    background: #e5eae6;
+    content: "";
+}
+
+.kakao-login-button {
+    width: 100%;
+    gap: 9px;
+    color: #191919;
+    background: #fee500;
+    border-color: #fee500;
+    text-decoration: none;
+}
+
+.kakao-login-button:hover {
+    background: #f5dc00;
+}
+
+.kakao-login-icon {
+    font-size: 18px;
+    line-height: 1;
 }
 
 .form-field {
@@ -231,6 +299,10 @@
     color: #a04a3f;
     font-size: 13px;
     text-align: center;
+}
+
+.form-notice.is-success {
+    color: #21834b;
 }
 
 .verification-result {

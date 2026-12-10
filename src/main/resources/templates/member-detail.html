@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::main}, ~{::pageScripts})}">
+<head>
+    <title>회원 정보 | DROP</title>
+</head>
+<body>
+<main class="signup-page member-detail-page">
+    <section class="signup-card" aria-labelledby="member-detail-title">
+        <p class="eyebrow">MY DROP</p>
+        <h1 id="member-detail-title">회원 정보</h1>
+        <p class="form-description">회원 정보를 확인하고 주소를 수정할 수 있습니다.</p>
+
+        <p class="form-notice" id="member-detail-load-notice" role="status" aria-live="polite">회원 정보를 불러오고 있습니다.</p>
+
+        <div class="member-detail-fields" id="member-detail-fields" hidden>
+            <div class="form-field">
+                <label for="member-display-name">표시 이름</label>
+                <input id="member-display-name" type="text" maxlength="50" autocomplete="nickname" required>
+            </div>
+            <div class="form-field">
+                <label for="member-login-id">아이디</label>
+                <input id="member-login-id" type="text" readonly>
+            </div>
+            <div class="form-field">
+                <label for="member-email">이메일</label>
+                <input id="member-email" type="email" readonly>
+                <p class="field-help">이메일은 변경할 수 없습니다.</p>
+            </div>
+            <fieldset class="address-fields">
+                <legend>주소</legend>
+                <div class="form-field">
+                    <label for="member-postcode">우편번호</label>
+                    <div class="input-with-button">
+                        <input id="member-postcode" type="text" autocomplete="postal-code" readonly>
+                        <button class="button button-secondary" id="member-find-address" type="button">주소 검색</button>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="member-road-address">도로명 주소</label>
+                    <input id="member-road-address" type="text" autocomplete="address-line1" readonly>
+                </div>
+                <div class="form-field">
+                    <label for="member-detail-address">상세 주소</label>
+                    <input id="member-detail-address" type="text" autocomplete="address-line2" maxlength="300" required>
+                </div>
+            </fieldset>
+            <p class="field-help">비밀번호는 보안상 표시하지 않습니다.</p>
+            <p class="form-notice" id="member-detail-notice" role="status" aria-live="polite"></p>
+            <div class="member-detail-actions">
+                <button class="button button-primary" id="member-save-edit" type="button">정보 수정</button>
+            </div>
+        </div>
+    </section>
+</main>
+<th:block th:fragment="pageScripts">
+    <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+    <script src="/js/member-detail.js"></script>
+</th:block>
+</body>
+</html>

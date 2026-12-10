@@ -279,5 +279,27 @@ signupForm.addEventListener("submit", (event) => {
         showVerificationResult("회원가입 전에 이메일 인증을 완료해 주세요.", false);
         return;
     }
-    formNotice.textContent = "회원가입 API 연결 후 가입을 완료할 수 있습니다.\n이메일 인증 확인도 서버에서 검증해야 합니다.";
+
+    const signupRequest = {
+        loginId: loginIdInput.value.trim(),
+        email: emailInput.value.trim(),
+        password: passwordInput.value,
+        postcode: document.querySelector("#postcode").value.trim(),
+        roadAddress: document.querySelector("#roadAddress").value.trim(),
+        detailAddress: document.querySelector("#detailAddress").value.trim()
+    };
+
+    fetch("/auth/members/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(signupRequest)
+    }).then(async (response) => {
+        const result = await readJsonResponse(response);
+        if (!response.ok) {
+            throw new Error(result.detail || result.message || "회원가입에 실패했습니다.");
+        }
+        window.location.assign("/login?signup=success");
+    }).catch((error) => {
+        formNotice.textContent = error.message || "회원가입에 실패했습니다. 입력 정보를 확인해 주세요.";
+    });
 });

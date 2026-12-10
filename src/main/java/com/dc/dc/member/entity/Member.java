@@ -13,10 +13,7 @@ import jakarta.persistence.UniqueConstraint;
 @Entity
 @Table(
         name = "members",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_members_login_id", columnNames = "login_id"),
-                @UniqueConstraint(name = "uk_members_email", columnNames = "email")
-        }
+        uniqueConstraints = @UniqueConstraint(name = "uk_members_email", columnNames = "email")
 )
 public class Member {
 
@@ -24,14 +21,20 @@ public class Member {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "login_id", nullable = false, length = 20)
-    private String loginId;
+    @Column(name = "display_name", nullable = false, length = 50)
+    private String displayName;
 
-    @Column(nullable = false, length = 254)
+    @Column(nullable = true, length = 254)
     private String email;
 
-    @Column(name = "password_hash", nullable = false, length = 100)
-    private String passwordHash;
+    @Column(name = "postcode", length = 10)
+    private String postcode;
+
+    @Column(name = "road_address", length = 300)
+    private String roadAddress;
+
+    @Column(name = "detail_address", length = 300)
+    private String detailAddress;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
@@ -40,30 +43,55 @@ public class Member {
     protected Member() {
     }
 
-    public Member(String loginId, String email, String passwordHash, MemberRole role) {
-        this.loginId = loginId;
+    public Member(
+            String displayName,
+            String email,
+            MemberRole role,
+            String postcode,
+            String roadAddress,
+            String detailAddress
+    ) {
+        this.displayName = displayName;
         this.email = email;
-        this.passwordHash = passwordHash;
         this.role = role;
+        updateAddress(postcode, roadAddress, detailAddress);
     }
 
     public Long getId() {
         return id;
     }
 
-    public String getLoginId() {
-        return loginId;
+    public String getDisplayName() {
+        return displayName;
     }
 
     public String getEmail() {
         return email;
     }
 
-    public String getPasswordHash() {
-        return passwordHash;
+    public String getPostcode() {
+        return postcode;
+    }
+
+    public String getRoadAddress() {
+        return roadAddress;
+    }
+
+    public String getDetailAddress() {
+        return detailAddress;
     }
 
     public MemberRole getRole() {
         return role;
+    }
+
+    public void updateAddress(String postcode, String roadAddress, String detailAddress) {
+        this.postcode = postcode;
+        this.roadAddress = roadAddress;
+        this.detailAddress = detailAddress;
+    }
+
+    public void updateDisplayName(String displayName) {
+        this.displayName = displayName;
     }
 }
